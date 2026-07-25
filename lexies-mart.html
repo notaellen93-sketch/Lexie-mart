@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexie's Mart — Local Marketplace</title>
+<meta name="description" content="Lexie's Mart is a local marketplace connecting buyers, sellers and couriers. Browse fresh produce, fabric, electronics and more, delivered to your door.">
+<meta property="og:title" content="Lexie's Mart — Local Marketplace">
+<meta property="og:description" content="Buy from local sellers and get it delivered by couriers who know your street.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17211e;
+    --paper:#f7f6f1;
+    --card:#ffffff;
+    --marigold:#e2932f;
+    --marigold-dark:#b5701c;
+    --teal:#134b45;
+    --brick:#b8462f;
+    --line:#e4e1d6;
+    --muted:#6b7269;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(247,246,241,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1120px;margin:0 auto;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:21px;white-space:nowrap;}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--marigold);flex-shrink:0;}
+  .navlinks{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:var(--muted);}
+  .navlinks a:hover{color:var(--ink);}
+  .navright{display:flex;align-items:center;gap:12px;}
+
+  .ghost-btn{
+    background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+    padding:9px 15px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;
+    cursor:pointer;transition:background .15s ease, color .15s ease;
+  }
+  .ghost-btn:hover{background:var(--ink);color:#fff;}
+
+  .admin-pill{
+    display:none;align-items:center;gap:8px;
+    background:var(--ink);color:#fff;border:none;border-radius:999px;
+    padding:6px 14px 6px 6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;
+  }
+  .admin-pill .av{
+    width:26px;height:26px;border-radius:50%;background:var(--marigold);color:#1a1200;
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;
+  }
+
+  .cart-btn{
+    position:relative;
+    display:flex;align-items:center;gap:8px;
+    background:var(--teal);color:#fff;
+    border:none;padding:10px 16px;border-radius:999px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;
+    cursor:pointer;transition:transform .15s ease, background .2s ease;
+  }
+  .cart-btn:hover{background:#0d3733;}
+  .cart-btn.bump{animation:bump .35s ease;}
+  @keyframes bump{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
+  .cart-count{
+    background:var(--marigold);color:#1a1200;
+    font-family:'IBM Plex Mono',monospace;font-weight:600;
+    border-radius:999px;padding:1px 7px;font-size:12px;min-width:20px;text-align:center;
+  }
+
+  /* Hero */
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--teal);display:inline-block;}
+  .hero h1{font-size:56px;line-height:1.04;font-weight:600;}
+  .hero h1 em{font-style:italic;color:var(--brick);font-weight:600;}
+  .hero p.lede{font-size:17.5px;color:var(--muted);max-width:44ch;margin:22px 0 32px;line-height:1.55;}
+
+  .search-panel{
+    display:flex;gap:0;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;
+    padding:6px;box-shadow:6px 6px 0 var(--ink);
+  }
+  .search-panel input{
+    flex:1;border:none;background:transparent;padding:14px 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none;
+  }
+  .search-panel button{
+    background:var(--marigold);border:none;color:#1a1200;font-weight:700;font-size:14.5px;
+    padding:14px 22px;border-radius:9px;cursor:pointer;font-family:'Inter',sans-serif;
+    transition:background .2s ease;
+  }
+  .search-panel button:hover{background:var(--marigold-dark);color:#fff;}
+
+  .hero-stamp{
+    position:relative;display:flex;align-items:center;justify-content:center;
+  }
+  .stamp{
+    width:190px;height:190px;border-radius:50%;
+    border:2.5px dashed var(--brick);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-9deg);
+    color:var(--brick);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .stamp-inner{
+    width:150px;height:150px;border-radius:50%;border:1px solid var(--brick);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .stamp-inner .big{font-size:15px;font-weight:600;letter-spacing:.08em;}
+  .stamp-inner .small{font-size:10px;letter-spacing:.14em;margin-top:4px;opacity:.85;}
+  .hero-photo{
+    position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(226,147,47,0.18), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(19,75,69,0.14), transparent 50%);
+  }
+
+  /* Admin panel */
+  .admin-panel{
+    display:none;
+    background:var(--ink);color:#f2f1ea;border-radius:20px;padding:32px;margin:0 0 40px;
+  }
+  .admin-panel.show{display:block;}
+  .admin-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px;}
+  .admin-head h2{color:#fff;font-size:24px;}
+  .admin-head .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--marigold);border:1px solid rgba(226,147,47,0.5);padding:4px 10px;border-radius:999px;margin-left:10px;
+  }
+  .admin-sub{color:#b9c2bb;font-size:13.5px;margin-top:4px;}
+  .logout-btn{
+    background:transparent;border:1.5px solid #4d5852;color:#e8e6dc;border-radius:999px;
+    padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  .logout-btn:hover{border-color:#e8e6dc;}
+
+  .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
+  .astat{background:#212b26;border:1px solid #313d36;border-radius:12px;padding:16px 18px;}
+  .astat .v{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--marigold);}
+  .astat .l{font-size:12px;color:#a9b3ac;margin-top:4px;text-transform:uppercase;letter-spacing:.05em;}
+
+  .admin-block-title{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:#a9b3ac;margin:0 0 12px;
+  }
+  .admin-table{width:100%;border-collapse:collapse;margin-bottom:24px;}
+  .admin-table th{
+    text-align:left;font-size:11.5px;color:#a9b3ac;text-transform:uppercase;letter-spacing:.05em;
+    padding:8px 10px;border-bottom:1px solid #313d36;font-weight:600;
+  }
+  .admin-table td{padding:10px;border-bottom:1px solid #26302a;font-size:13.5px;vertical-align:middle;}
+  .admin-table .p-name{font-weight:600;}
+  .admin-table .p-seller{color:#a9b3ac;font-size:12px;}
+  .row-actions{display:flex;gap:8px;}
+  .mini-btn{
+    background:transparent;border:1px solid #4d5852;color:#e8e6dc;border-radius:7px;
+    padding:5px 10px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;
+  }
+  .mini-btn:hover{border-color:var(--marigold);color:var(--marigold);}
+  .mini-btn.danger:hover{border-color:#e2745f;color:#e2745f;}
+
+  .add-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+  .add-form .field{display:flex;flex-direction:column;gap:5px;}
+  .add-form label{font-size:11px;color:#a9b3ac;text-transform:uppercase;letter-spacing:.04em;}
+  .add-form input{
+    background:#212b26;border:1px solid #313d36;color:#f2f1ea;border-radius:8px;padding:9px 11px;font-size:13.5px;
+    font-family:'Inter',sans-serif;
+  }
+  .add-form input:focus{outline:none;border-color:var(--marigold);}
+  .add-form button{
+    background:var(--marigold);border:none;color:#1a1200;font-weight:700;font-size:13px;
+    padding:10px 16px;border-radius:8px;cursor:pointer;
+  }
+
+  /* Categories */
+  .section{padding:52px 0;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;}
+  .section-head h2{font-size:28px;font-weight:600;}
+  .section-head .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);}
+
+  .cat-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .cat-chip{
+    display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:11px 18px 11px 14px;font-size:14px;font-weight:500;cursor:pointer;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .cat-chip:hover{border-color:var(--teal);transform:translateY(-2px);}
+  .cat-chip .ic{
+    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+
+  /* Products */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px rgba(23,33,30,0.35);}
+  .card-img{
+    height:150px;position:relative;display:flex;align-items:center;justify-content:center;font-size:38px;
+  }
+  .tag{
+    position:absolute;top:10px;left:10px;
+    background:var(--brick);color:#fff;font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:6px;letter-spacing:.03em;
+  }
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .card-body .name{font-weight:600;font-size:14.5px;line-height:1.3;}
+  .card-body .seller{font-size:12.5px;color:var(--muted);}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;color:var(--teal);}
+  .add-btn{
+    border:1.5px solid var(--ink);background:transparent;border-radius:8px;
+    width:34px;height:34px;font-size:18px;cursor:pointer;line-height:1;
+    transition:background .15s ease, color .15s ease;
+  }
+  .add-btn:hover{background:var(--ink);color:#fff;}
+
+  /* How it works */
+  .how{background:var(--teal);color:#fdf9ee;border-radius:22px;padding:48px 40px;margin:20px 0 60px;}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px;}
+  .how h2{color:#fff;font-size:28px;}
+  .how-step .k{font-family:'IBM Plex Mono',monospace;color:var(--marigold);font-size:13px;letter-spacing:.1em;}
+  .how-step h3{margin:10px 0 8px;font-size:19px;color:#fff;font-weight:600;}
+  .how-step p{margin:0;font-size:14px;color:#cfe0dc;line-height:1.55;}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;font-size:13px;color:var(--muted);}
+
+  /* Login modal */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(23,33,30,0.55);z-index:100;
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:var(--card);border-radius:18px;padding:32px;max-width:380px;width:100%;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .modal h3{font-size:21px;}
+  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;}
+  .modal p.hint{font-size:13px;color:var(--muted);margin:6px 0 22px;line-height:1.5;}
+  .modal .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .modal label{font-size:12.5px;font-weight:600;color:var(--ink);}
+  .modal input{
+    border:1.5px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14.5px;
+    font-family:'Inter',sans-serif;outline:none;
+  }
+  .modal input:focus{border-color:var(--teal);}
+  .modal .submit-btn{
+    width:100%;background:var(--ink);color:#fff;border:none;border-radius:9px;padding:13px;
+    font-weight:700;font-size:14.5px;cursor:pointer;margin-top:6px;font-family:'Inter',sans-serif;
+  }
+  .modal .submit-btn:hover{background:var(--teal);}
+  .modal .demo-box{
+    background:#f4f2e9;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);margin-bottom:18px;line-height:1.6;
+  }
+  .modal .demo-box b{color:var(--ink);}
+  .modal .error{color:var(--brick);font-size:12.5px;margin:-8px 0 12px;display:none;}
+  .modal .error.show{display:block;}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-stamp{display:none;}
+    .hero h1{font-size:38px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .how-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .admin-stats{grid-template-columns:1fr;}
+    .admin-table{display:block;overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span>Lexie's Mart</div>
+    <nav class="navlinks">
+      <a href="#categories">Categories</a>
+      <a href="#featured">Featured</a>
+      <a href="#how">How it works</a>
+      <a href="#">Sell on Lexie's Mart</a>
+    </nav>
+    <div class="navright">
+      <button class="ghost-btn" id="loginBtn">Log in</button>
+      <button class="admin-pill" id="adminPill">
+        <span class="av">L</span> Administrator
+      </button>
+      <button class="cart-btn" id="cartBtn">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Local marketplace</div>
+      <h1>Everything the market<br>has — <em>brought to<br>your door.</em></h1>
+      <p class="lede">Buy from sellers in your neighbourhood, get it carried to your gate by a courier who knows your street. No middlemen, no guessing.</p>
+      <div class="search-panel">
+        <input type="text" placeholder="Search for tomatoes, fabric, phones…" />
+        <button>Search</button>
+      </div>
+    </div>
+    <div class="hero-stamp">
+      <div class="stamp">
+        <div class="stamp-inner">
+          <div class="big">OPEN</div>
+          <div class="small">TODAY · ALL STALLS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-head">
+      <div>
+        <h2>Administrator dashboard <span class="tag">Admin</span></h2>
+        <div class="admin-sub">Signed in as Lexie · full access to listings and store settings</div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="astat"><div class="v" id="statListings">6</div><div class="l">Live listings</div></div>
+      <div class="astat"><div class="v">128</div><div class="l">Orders this month</div></div>
+      <div class="astat"><div class="v">$1,240.50</div><div class="l">Revenue this month</div></div>
+    </div>
+
+    <div class="admin-block-title">Manage listings</div>
+    <table class="admin-table" id="adminTable">
+      <thead>
+        <tr><th>Product</th><th>Seller</th><th>Price</th><th></th></tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+
+    <div class="admin-block-title">Add a new listing</div>
+    <div class="add-form">
+      <div class="field"><label>Name</label><input type="text" id="newName" placeholder="e.g. Beaded necklace"></div>
+      <div class="field"><label>Seller</label><input type="text" id="newSeller" placeholder="e.g. Lexie's Mart"></div>
+      <div class="field"><label>Price ($)</label><input type="number" id="newPrice" placeholder="0.00" style="width:90px;"></div>
+      <div class="field"><label>Emoji</label><input type="text" id="newEmoji" placeholder="🎁" style="width:60px;"></div>
+      <button id="addListingBtn">+ Add listing</button>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse categories</h2>
+      <span class="num">06 stalls</span>
+    </div>
+    <div class="cat-row">
+      <div class="cat-chip"><span class="ic" style="background:#fdecd2;">🥬</span>Fresh Produce</div>
+      <div class="cat-chip"><span class="ic" style="background:#e6efe8;">🧵</span>Clothing &amp; Fabric</div>
+      <div class="cat-chip"><span class="ic" style="background:#f3e3df;">📱</span>Electronics</div>
+      <div class="cat-chip"><span class="ic" style="background:#e9f0e6;">🪴</span>Home &amp; Garden</div>
+      <div class="cat-chip"><span class="ic" style="background:#fbe7dd;">🧺</span>Crafts &amp; Art</div>
+      <div class="cat-chip"><span class="ic" style="background:#e6ecf0;">🛠️</span>Services</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured this week</h2>
+      <span class="num" id="listingCount">6 listings</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="wrap" id="how">
+  <div class="how">
+    <h2>How Lexie's Mart works</h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="k">01 — BROWSE</div>
+        <h3>Find it nearby</h3>
+        <p>Search or scroll by category to see what sellers near you have in stock right now.</p>
+      </div>
+      <div class="how-step">
+        <div class="k">02 — ORDER</div>
+        <h3>Add to cart, check out</h3>
+        <p>Pay securely and confirm your delivery address in a couple of taps.</p>
+      </div>
+      <div class="how-step">
+        <div class="k">03 — RECEIVE</div>
+        <h3>A courier brings it</h3>
+        <p>Track your order as a local courier picks it up and carries it to your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Lexie's Mart — a local marketplace prototype · Vision · Homepage · Product Page · Cart · Checkout</footer>
+
+<!-- Login modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Administrator login</h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <p class="hint">Sign in to manage listings, view orders, and edit store settings.</p>
+    <div class="demo-box">Demo prototype — use <b>admin</b> / <b>admin123</b> to sign in.</div>
+    <div class="error" id="loginError">Incorrect username or password.</div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="submit-btn">Log in as Administrator</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const products = [
+    {name:"Sun-dried peanuts, 1kg", seller:"Chido's Pantry", price:3.50, emoji:"🥜", bg:"#fdecd2", tag:null},
+    {name:"Hand-woven sisal basket", seller:"Mbare Crafts Co.", price:12.00, emoji:"🧺", bg:"#fbe7dd", tag:"NEW"},
+    {name:"Refurbished smartphone", seller:"TechFix Harare", price:85.00, emoji:"📱", bg:"#f3e3df", tag:"POPULAR"},
+    {name:"Ankara print fabric, 3yd", seller:"Tariro Textiles", price:18.00, emoji:"🧵", bg:"#e6efe8", tag:null},
+    {name:"Solar garden lamp", seller:"BrightPath Home", price:9.75, emoji:"💡", bg:"#e9f0e6", tag:null},
+    {name:"Fresh garden tomatoes, 2kg", seller:"Green Acre Growers", price:2.20, emoji:"🍅", bg:"#fdecd2", tag:"FRESH"},
+  ];
+
+  const bgPalette = ["#fdecd2","#fbe7dd","#f3e3df","#e6efe8","#e9f0e6","#e6ecf0"];
+
+  const grid = document.getElementById('grid');
+  const adminTableBody = document.getElementById('adminTableBody');
+  const listingCount = document.getElementById('listingCount');
+  const statListings = document.getElementById('statListings');
+
+  function renderGrid(){
+    grid.innerHTML = '';
+    products.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-img" style="background:${p.bg}">
+          ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+          <span>${p.emoji}</span>
+        </div>
+        <div class="card-body">
+          <div class="name">${p.name}</div>
+          <div class="seller">${p.seller}</div>
+          <div class="price-row">
+            <span class="price">$${p.price.toFixed(2)}</span>
+            <button class="add-btn" data-i="${i}">+</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    listingCount.textContent = products.length + ' listings';
+    statListings.textContent = products.length;
+  }
+
+  function renderAdminTable(){
+    adminTableBody.innerHTML = '';
+    products.forEach((p, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div class="p-name">${p.emoji} ${p.name}</div></td>
+        <td><div class="p-seller">${p.seller}</div></td>
+        <td>$${p.price.toFixed(2)}</td>
+        <td>
+          <div class="row-actions">
+            <button class="mini-btn" data-edit="${i}">Edit price</button>
+            <button class="mini-btn danger" data-del="${i}">Delete</button>
+          </div>
+        </td>
+      `;
+      adminTableBody.appendChild(tr);
+    });
+  }
+
+  renderGrid();
+  renderAdminTable();
+
+  let count = 0;
+  const cartCount = document.getElementById('cartCount');
+  const cartBtn = document.getElementById('cartBtn');
+  grid.addEventListener('click', (e) => {
+    if(e.target.classList.contains('add-btn')){
+      count++;
+      cartCount.textContent = count;
+      cartBtn.classList.remove('bump');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('bump');
+    }
+  });
+
+  adminTableBody.addEventListener('click', (e) => {
+    if(e.target.dataset.edit !== undefined){
+      const i = e.target.dataset.edit;
+      const newPrice = prompt(`New price for "${products[i].name}"`, products[i].price.toFixed(2));
+      if(newPrice !== null && !isNaN(parseFloat(newPrice))){
+        products[i].price = parseFloat(newPrice);
+        renderGrid();
+        renderAdminTable();
+      }
+    }
+    if(e.target.dataset.del !== undefined){
+      const i = e.target.dataset.del;
+      if(confirm(`Remove "${products[i].name}" from the store?`)){
+        products.splice(i, 1);
+        renderGrid();
+        renderAdminTable();
+      }
+    }
+  });
+
+  document.getElementById('addListingBtn').addEventListener('click', () => {
+    const name = document.getElementById('newName').value.trim();
+    const seller = document.getElementById('newSeller').value.trim() || "Lexie's Mart";
+    const price = parseFloat(document.getElementById('newPrice').value);
+    const emoji = document.getElementById('newEmoji').value.trim() || "🛍️";
+    if(!name || isNaN(price)){
+      alert('Please enter at least a name and a price.');
+      return;
+    }
+    products.push({name, seller, price, emoji, bg: bgPalette[products.length % bgPalette.length], tag:"NEW"});
+    renderGrid();
+    renderAdminTable();
+    document.getElementById('newName').value = '';
+    document.getElementById('newSeller').value = '';
+    document.getElementById('newPrice').value = '';
+    document.getElementById('newEmoji').value = '';
+  });
+
+  // Login / admin mode
+  const loginBtn = document.getElementById('loginBtn');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const loginForm = document.getElementById('loginForm');
+  const loginError = document.getElementById('loginError');
+  const adminPill = document.getElementById('adminPill');
+  const adminPanel = document.getElementById('adminPanel');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  loginBtn.addEventListener('click', () => {
+    modalOverlay.classList.add('show');
+    loginError.classList.remove('show');
+  });
+  modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
+  modalOverlay.addEventListener('click', (e) => {
+    if(e.target === modalOverlay) modalOverlay.classList.remove('show');
+  });
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value;
+    if(u === 'admin' && p === 'admin123'){
+      modalOverlay.classList.remove('show');
+      loginBtn.style.display = 'none';
+      adminPill.style.display = 'flex';
+      adminPanel.classList.add('show');
+      loginForm.reset();
+      loginError.classList.remove('show');
+      adminPanel.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      loginError.classList.add('show');
+    }
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    adminPanel.classList.remove('show');
+    adminPill.style.display = 'none';
+    loginBtn.style.display = 'inline-block';
+  });
+
+  adminPill.addEventListener('click', () => {
+    adminPanel.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+</script>
+
+</body>
+</html>
